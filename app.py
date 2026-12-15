@@ -23,7 +23,7 @@ if not api_key:
 @st.cache_resource
 def build_agent(key):
     llm = ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash",
+        model="gemini-2.5-flash",
         google_api_key=key,
         temperature=0
     )
