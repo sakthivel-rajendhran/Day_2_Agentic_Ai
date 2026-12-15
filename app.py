@@ -35,6 +35,7 @@ def build_agent(key):
         """Analyze resume text and identify education, skills, projects and experience."""
         prompt = f"""
         Analyze the resume. Return:
+        - Candidate name found in resume
         - Education
         - Technical skills
         - Programming languages
@@ -203,11 +204,12 @@ if st.button("🚀 Analyze my career", type="primary"):
  
             Complete these tasks:
             1. Analyze the resume using analyze_resume.
-            2. Search the sample job database for the preferred role using search_jobs (apply location="{location_filter}" and experience="{experience_filter}").
-            3. Use match_jobs with the candidate skills and relevant skills found in the resume (apply location="{location_filter}" and experience="{experience_filter}").
-            4. Include a dedicated Skill Gap section listing skills required by the matched/preferred role(s) that are not present in the candidate profile.
-            5. Generate practice interview questions for the preferred role using generate_interview_questions.
-            6. Create a 30-day learning roadmap using create_career_roadmap.
+            2. Compare the entered candidate name ({name}) with the candidate name found in the resume. If they are different, clearly state a **Name Mismatch Notice** at the top of your response, then proceed with the full analysis of the attached document.
+            3. Search the sample job database for the preferred role using search_jobs (apply location="{location_filter}" and experience="{experience_filter}").
+            4. Use match_jobs with the candidate skills and relevant skills found in the resume (apply location="{location_filter}" and experience="{experience_filter}").
+            5. Include a dedicated Skill Gap section listing skills required by the matched/preferred role(s) that are not present in the candidate profile.
+            6. Generate practice interview questions for the preferred role using generate_interview_questions.
+            7. Create a 30-day learning roadmap using create_career_roadmap.
             Present clear sections. Identify the job data as sample listings.
             """
  
